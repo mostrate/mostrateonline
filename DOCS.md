@@ -305,7 +305,8 @@ Ensamblada en [`app/page.tsx`](app/page.tsx). Secciones en orden:
 4. **Cómo trabajamos** — recorrido de cuatro pasos desde el primer contacto hasta la publicación.
 5. **Precios** — 2 planes; los precios salen de `config.ts`.
 6. **FAQ** — preguntas frecuentes con controles nativos `details` / `summary`.
-7. **Contacto** — "¿Arrancamos?" + formulario (abre el mail con los datos precargados) + info.
+7. **Contacto** — "¿Arrancamos?" + formulario + info. El formulario envía la
+   consulta por mail con Resend (ver "Formulario de contacto" más abajo).
 8. **Footer** — links y datos de contacto.
 
 La biblioteca vive en [`/biblioteca-templates`](app/biblioteca-templates/page.tsx).
@@ -335,13 +336,37 @@ abren la biblioteca, ambos en una pestaña nueva.
 ### 🔧 Config central — `lib/config.ts`
 Centraliza los precios, los datos de contacto y el contenido comercial de la
 landing. Aún hay textos auxiliares en componentes, como las etiquetas para abrir
-o cerrar el menú y el asunto/cuerpo del correo de contacto. Bloques principales:
+o cerrar el menú. Bloques principales:
 
 - `pricing` → **precios** (`landing`, `landingPro`, `sistemaBase`, `sistemaPersonalizado`). *Editá esto para cambiar los precios.*
 - `contact` → email y WhatsApp (número, cómo se muestra, mensaje precargado y
   texto del botón flotante). `whatsappUrl()` arma el enlace `wa.me`; con el
   número vacío se ocultan el dato en Contacto y el botón flotante.
+  `contact.form` → destino y remitente del formulario.
 - `site`, `nav`, `hero`, `servicios`, `templates`, `precios`, `contacto`, `footer`.
+
+### ✉️ Formulario de contacto
+
+El formulario de Contacto envía la consulta con un server action
+([`app/actions/contact.ts`](app/actions/contact.ts)) que llama a la API de
+**Resend** con `fetch`, sin dependencias nuevas. Validación, anti-spam y armado
+del mail viven en [`lib/contact-form.ts`](lib/contact-form.ts).
+
+- **Destino:** `info@mostrateonline.com` (`contact.form.to`). El catch-all de
+  Cloudflare Email Routing de `mostrateonline.com` lo reenvía al grupo
+  `info@mostrateonline.com.ar` de Zoho.
+- **Remitente:** `formularios@notificaciones.mostrateonline.com.ar`, el subdominio
+  ya verificado en Resend para mostrate-kit. Reply-to: el mail del visitante, así
+  que se responde directo desde la casilla.
+- **Anti-spam:** campo trampa oculto (`website`) que tiene que llegar vacío y
+  un mínimo de 2,5 s entre que se muestra el formulario y se envía. Sin JS el
+  formulario no lleva la marca de tiempo y se rechaza.
+- **Validación en el servidor:** nombre (2–120), email válido, mensaje opcional
+  hasta 5000 caracteres. Los errores se muestran por campo; éxito y error, en un
+  mensaje anunciado a lectores de pantalla.
+- **Env var:** `RESEND_API_KEY` (ver [`.env.example`](.env.example)). Sin la key,
+  `npm run dev` simula el envío y lo muestra en la consola; un build de
+  producción responde error y lo registra en el log.
 
 ---
 
@@ -758,7 +783,7 @@ La Action frena en dos casos:
 | Proyecto de Vercel | `mostrateonline` | `mostrateonline-staging` |
 | ID | `prj_LAAWVEfOZXPhgBqReajKXMOge6kZ` | `prj_ZzzosmEoWzFvPhd4RoiX8qfALFjN` |
 | Dominio | `mostrateonline.com.ar` | `staging.mostrateonline.com.ar` |
-| Env vars en Vercel | Ninguna | Ninguna (la contraseña llega con cada deploy) |
+| Env vars en Vercel | `RESEND_API_KEY` (sensible, production + preview) | `RESEND_API_KEY` (ídem; la contraseña llega con cada deploy) |
 | Vercel Authentication | Desactivada | Desactivada |
 
 - **Cuenta de Vercel:** Hobby personal de `internal@mostrateonline.com.ar`, scope
@@ -827,14 +852,16 @@ pendiente de la sección 9, además de configurar los dominios.
       con estado/interacción (Menu.tsx de Gastronomía).
 - [x] Primer subagente (`testing-coverage`), usable también desde Codex vía
       `AGENTS.md` (ver sección 10).
-- [ ] Backend real del formulario de contacto (hoy abre el cliente de mail).
+- [x] Backend del formulario de contacto de la landing con anti-spam (Resend,
+      sección 5).
 - [ ] Definir arquitectura multi-cliente (dominio por cliente).
 
 La landing se prerenderiza como contenido estático; las cuatro rutas
 `/templates/*` se renderizan en el servidor por pedido porque leen `?diseno=`
 de la URL (`searchParams`, asíncrono desde Next 15). No hay CRM, backend
 de reservas/compras ni integraciones de IA: los paneles, catálogos y horarios
-son contenido de demostración. Los formularios abren `mailto:`. La landing
+son contenido de demostración. El formulario de la landing envía por Resend; los
+de los templates abren `mailto:`. La landing
 tiene configurado el WhatsApp de Mostrate (enlace `wa.me`, sin API). Los
 números de WhatsApp de los templates Comercio y Gastronomía están vacíos; esos
 enlaces no constituyen una integración operativa mientras no se configure el número.
@@ -974,6 +1001,11 @@ enlaces no constituyen una integración operativa mientras no se configure el n�
   número aparece en Contacto y un botón flotante abajo a la derecha
   (`WhatsAppFloat`) abre `wa.me` con un mensaje precargado en la landing y la
   biblioteca de templates.
+- **2026-12-20** — El formulario de Contacto de la landing deja de abrir el
+  cliente de mail: envía la consulta con Resend a `info@mostrateonline.com`, con
+  validación en el servidor, campo trampa y tiempo mínimo de llenado contra spam.
+  `RESEND_API_KEY` cargada en los dos proyectos de Vercel. El mail visible en
+  Contacto y el footer pasa a `info@mostrateonline.com`.
 
 ---
 

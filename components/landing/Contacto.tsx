@@ -1,9 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { contacto, contact, whatsappUrl } from "@/lib/config";
+import { sendContact } from "@/app/actions/contact";
+import type { ContactField, ContactState } from "@/lib/contact-form";
 import SectionHeader from "./SectionHeader";
 import Button from "./Button";
+
+const emptyForm = { name: "", email: "", message: "" };
+const initialState: ContactState = { status: "idle" };
 
 const inputClass =
   "w-full rounded-none border-0 border-b border-line bg-transparent px-0 py-3 text-[1.05rem] text-content outline-none transition-colors placeholder:text-muted/60 focus:border-accent";
@@ -11,30 +16,26 @@ const inputClass =
 const fieldLabelClass =
   "text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted";
 
+const fieldErrorClass = "mt-1 text-sm text-red-400";
+
 const infoLabelClass =
   "mb-1 block text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted";
 
 export default function Contacto() {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [form, setForm] = useState(emptyForm);
+  const [state, formAction, pending] = useActionState(sendContact, initialState);
+  // Momento en que se mostró el formulario (anti-spam). Se fija en el cliente
+  // porque la landing se prerenderiza.
+  const [startedAt, setStartedAt] = useState(0);
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    // Sin backend todavía: abrimos el cliente de correo con los datos precargados.
-    const subject = `Consulta de ${form.name || "un negocio"}`;
-    const body = [
-      `Nombre: ${form.name}`,
-      `Email: ${form.email}`,
-      "",
-      form.message,
-    ].join("\n");
-    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
-  }
+  useEffect(() => setStartedAt(Date.now()), []);
+  useEffect(() => {
+    if (state.status === "success") setForm(emptyForm);
+  }, [state]);
+
+  const fieldError = (field: ContactField) => state.fieldErrors?.[field];
+  const describedBy = (field: ContactField) =>
+    fieldError(field) ? `${field}-error` : undefined;
 
   return (
     <section id="contacto" className="overflow-hidden border-t border-line">
@@ -78,23 +79,42 @@ export default function Contacto() {
           </div>
 
           {/* Formulario */}
-        <form
-          onSubmit={handleSubmit}
-          className="flex flex-col gap-8"
-        >
+        <form action={formAction} className="flex flex-col gap-8">
+          <input type="hidden" name="startedAt" value={startedAt} />
+          {/* Campo trampa: fuera de pantalla y sin foco; solo lo completan los bots. */}
+          <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+            <label htmlFor={contacto.form.honeypot}>No completar</label>
+            <input
+              id={contacto.form.honeypot}
+              name={contacto.form.honeypot}
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              defaultValue=""
+            />
+          </div>
+
           <div className="flex flex-col gap-1">
             <label htmlFor="name" className={fieldLabelClass}>
               {contacto.form.name.label}
             </label>
             <input
               id="name"
+              name="name"
               type="text"
               required
+              maxLength={120}
+              autoComplete="name"
               placeholder={contacto.form.name.placeholder}
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
+              aria-invalid={fieldError("name") ? true : undefined}
+              aria-describedby={describedBy("name")}
               className={inputClass}
             />
+            {fieldError("name") && (
+              <p id="name-error" className={fieldErrorClass}>{fieldError("name")}</p>
+            )}
           </div>
 
           <div className="flex flex-col gap-1">
@@ -103,13 +123,21 @@ export default function Contacto() {
             </label>
             <input
               id="email"
+              name="email"
               type="email"
               required
+              maxLength={200}
+              autoComplete="email"
               placeholder={contacto.form.email.placeholder}
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
+              aria-invalid={fieldError("email") ? true : undefined}
+              aria-describedby={describedBy("email")}
               className={inputClass}
             />
+            {fieldError("email") && (
+              <p id="email-error" className={fieldErrorClass}>{fieldError("email")}</p>
+            )}
           </div>
 
           <div className="flex flex-col gap-1">
@@ -118,16 +146,34 @@ export default function Contacto() {
             </label>
             <textarea
               id="message"
+              name="message"
+              maxLength={5000}
               placeholder={contacto.form.message.placeholder}
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
+              aria-invalid={fieldError("message") ? true : undefined}
+              aria-describedby={describedBy("message")}
               className={`${inputClass} min-h-[120px] resize-y`}
             />
+            {fieldError("message") && (
+              <p id="message-error" className={fieldErrorClass}>{fieldError("message")}</p>
+            )}
           </div>
 
-          <Button type="submit" className="self-start max-sm:self-stretch">
-            {contacto.form.submit}
-          </Button>
+          <div className="flex flex-col gap-4">
+            <Button type="submit" disabled={pending} className="self-start max-sm:self-stretch">
+              {pending ? contacto.form.sending : contacto.form.submit}
+            </Button>
+            <p
+              role="status"
+              aria-live="polite"
+              className={`text-[0.95rem] leading-[1.6] ${
+                state.status === "error" ? "text-red-400" : "text-content"
+              }`}
+            >
+              {state.message}
+            </p>
+          </div>
         </form>
         </div>
       </div>
