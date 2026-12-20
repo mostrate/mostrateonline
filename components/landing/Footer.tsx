@@ -1,4 +1,4 @@
-import { contact, contacto, footer, nav } from "@/lib/config";
+import { contact, contacto, footer, nav, privacidad } from "@/lib/config";
 
 const linkClass = "text-[0.9rem] text-muted transition-colors hover:text-content";
 
@@ -19,6 +19,11 @@ export default function Footer() {
             <li>
               <a href={`mailto:${contact.email}`} className={linkClass}>
                 {contacto.infoLabels.email}
+              </a>
+            </li>
+            <li>
+              <a href={privacidad.path} className={linkClass}>
+                {footer.privacyLabel}
               </a>
             </li>
           </ul>

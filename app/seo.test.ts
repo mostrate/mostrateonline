@@ -11,6 +11,7 @@ describe("base de búsqueda", () => {
       site.url,
       `${site.url}/biblioteca-templates`,
       ...templates.items.map(({ slug }) => `${site.url}/templates/${slug}`),
+      `${site.url}/privacidad`,
     ]);
   });
 

@@ -30,3 +30,11 @@ it("envía los campos con nombre al servidor e incluye el anti-spam", () => {
   expect(honeypot?.getAttribute("tabindex")).toBe("-1");
   expect(honeypot?.closest('[aria-hidden="true"]')).not.toBeNull();
 });
+
+it("avisa que al enviar se acepta el aviso de privacidad, sin casilla", () => {
+  render(<Contacto />);
+  const link = screen.getByRole("link", { name: "aviso de privacidad" });
+  expect(link.getAttribute("href")).toBe("/privacidad");
+  expect(link.getAttribute("target")).toBe("_blank");
+  expect(screen.queryByRole("checkbox")).toBeNull();
+});
