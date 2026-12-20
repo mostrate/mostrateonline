@@ -250,6 +250,8 @@ export const contacto = {
     },
     submit: "Enviar consulta",
     sending: "Enviando...",
+    // Leyenda debajo del botón; el link lleva a /privacidad.
+    privacyNotice: { before: "Al enviar la consulta aceptás el", link: "aviso de privacidad" },
     success: "¡Gracias! Recibimos tu consulta y te respondemos a la brevedad.",
     // Campo trampa anti-spam: oculto para personas, los bots lo completan.
     honeypot: "website",
@@ -266,4 +268,56 @@ export const contacto = {
 /* ─────────────────────────────  FOOTER  ────────────────────────────── */
 export const footer = {
   text: `© ${new Date().getFullYear()} Mostrate · Hecho con cuidado en Buenos Aires`,
+  privacyLabel: "Aviso de privacidad",
+};
+
+/* ─────────────────────────────  AVISO DE PRIVACIDAD  ───────────────── */
+/*
+ * Texto base de la Ley N° 25.326, adaptado del kit (catalog/sections/privacy).
+ * No es asesoramiento legal: queda pendiente de revisión por un abogado.
+ * Si se suma un proveedor que procese datos (otro mail, analytics, cookies,
+ * captcha), hay que nombrarlo acá y actualizar `lastUpdated`.
+ */
+export const privacidad = {
+  path: "/privacidad",
+  label: "Legal",
+  title: "Aviso de privacidad",
+  lastUpdated: "2026-12-20",
+  lastUpdatedLabel: "Última actualización: 20 de diciembre de 2026",
+  sections: [
+    {
+      heading: "Quién es responsable de tus datos",
+      paragraphs: [
+        `El responsable de los datos personales que se recolectan en este sitio es Mostrate. Para cualquier consulta sobre tus datos podés escribir a ${contact.email}.`,
+      ],
+    },
+    {
+      heading: "Qué datos recolectamos y para qué",
+      paragraphs: [
+        "Cuando completás el formulario de contacto recolectamos tu nombre, tu email y el mensaje que nos escribís.",
+        "Usamos esos datos únicamente para responder tu consulta. No los usamos para enviarte publicidad ni los vendemos o cedemos a terceros.",
+      ],
+    },
+    {
+      heading: "Quién más procesa tus datos",
+      paragraphs: [
+        "Para que el sitio funcione usamos proveedores que pueden procesar tus datos en servidores ubicados fuera de la Argentina: el servicio de hosting del sitio, el servicio que envía los mensajes del formulario por email y el de nuestro correo electrónico. Solo procesan los datos para prestarnos ese servicio.",
+        "El sitio no usa cookies ni herramientas de medición de visitas.",
+      ],
+    },
+    {
+      heading: "Cuánto tiempo guardamos tus datos",
+      paragraphs: [
+        "Guardamos tus datos mientras sea necesario para responder tu consulta y dar seguimiento a la conversación. Podés pedirnos que los borremos en cualquier momento.",
+      ],
+    },
+    {
+      heading: "Tus derechos",
+      paragraphs: [
+        `Podés pedir acceso, rectificación, actualización o supresión de tus datos escribiendo a ${contact.email}. Te vamos a responder dentro de los plazos que fija la Ley N° 25.326 de Protección de los Datos Personales.`,
+        "El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido en el artículo 14, inciso 3 de la Ley N° 25.326.",
+        "La AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.",
+      ],
+    },
+  ],
 };
