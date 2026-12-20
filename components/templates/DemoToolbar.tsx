@@ -214,7 +214,7 @@ export default function DemoToolbar(props: Props) {
         {sheet && (
           <>
             <button type="button" aria-label="Cerrar" onClick={() => setSheet(false)} className="fixed inset-0 z-[119] bg-black/40" />
-            <div className={`${shell} fixed inset-x-2 bottom-2 z-[120] rounded-2xl p-4`}>
+            <div className={`${shell} fixed inset-x-2 bottom-2 z-[120] max-h-[calc(100dvh-1rem)] overflow-y-auto overscroll-contain rounded-2xl p-4`}>
               <div className="mb-4 flex items-center justify-between">
                 {back}
                 <button type="button" onClick={() => setSheet(false)} aria-label="Cerrar panel" className="h-8 w-8 rounded-lg text-[#F0EEE9]/60 hover:bg-white/10">

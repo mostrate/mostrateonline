@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, ReactNode } from "react";
+import { useState, useEffect, useRef, ReactNode } from "react";
 import type { TemplatePrimary, TemplateTheme } from "./theme";
 import { primaryVars, themeVars } from "./theme";
 import type { TemplateFont } from "./font";
@@ -28,8 +28,8 @@ type Props = {
  * títulos vía `font-[family-name:var(--tpl-font-heading)]` — no necesitan
  * saber qué tema o fuente está activa.
  *
- * Si el template tiene varios diseños, la página pasa el activo y usa
- * `key={design.id}` para que el tema y la fuente se reinicien al cambiarlo.
+ * Al cambiar de diseño se recuperan sus colores y tipografía iniciales sin
+ * desmontar la barra de personalización ni cerrar su panel.
  *
  * Si la página se muestra embebida en un iframe (la vidriera en vivo de la
  * landing de Mostrate), no monta los controles de demo. Arrancan ocultos
@@ -54,6 +54,15 @@ export default function ThemeProvider({
     fonts.find((f) => f.id === design?.font) ?? fonts[0]
   );
   const [embedded, setEmbedded] = useState<boolean | null>(null);
+  const previousDesignId = useRef(design?.id);
+
+  useEffect(() => {
+    if (previousDesignId.current === design?.id) return;
+    previousDesignId.current = design?.id;
+    setActivePrimary(primaries.find((p) => p.id === design?.primary) ?? primaries[0]);
+    setActiveTheme(themes.find((t) => t.id === design?.theme) ?? themes[0]);
+    setActiveFont(fonts.find((f) => f.id === design?.font) ?? fonts[0]);
+  }, [design, primaries, themes, fonts]);
 
   useEffect(() => {
     setEmbedded(window.self !== window.top);

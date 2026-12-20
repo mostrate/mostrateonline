@@ -281,14 +281,14 @@ Se usa `clamp()` para tamaños fluidos + breakpoints de Tailwind y arbitrarios
 notebook chica, tablet, celu grande, celu chico.
 
 ### Animaciones
-- **Composición del hero**: las capturas de escritorio y teléfono alternan en
-  sincronía cada 12 s. Elegir una pestaña detiene la rotación y la flotación;
-  movimiento reducido desactiva ambas. La barra muestra una dirección de
-  ejemplo correspondiente al negocio de la captura visible.
-  El simulador aparece desde `lg`; el HTML inicial permite cargar las primeras
-  capturas en escritorio sin esperar a la hidratación y evita descargarlas en
-  móvil. Las siguientes se solicitan al elegirlas o al avanzar y se muestran
-  con fundido cuando terminaron de cargar ambas versiones.
+- **Composición del hero**: en escritorio las capturas alternan en sincronía
+  cada 12 s; el puntero o el foco de teclado pausan el simulador y elegir una
+  pestaña reinicia la espera. La barra muestra una dirección de ejemplo del
+  negocio visible. En móvil y tablet se ven dos capturas de escritorio en una
+  composición compacta con movimiento suave. Ambos diseños respetan movimiento
+  reducido y usan fuentes de imagen condicionadas al ancho de pantalla, sin
+  descargar las capturas de la otra versión. En escritorio las siguientes
+  capturas se solicitan al elegirlas o avanzar y se muestran con fundido.
 - Todas las animaciones de la landing respetan `prefers-reduced-motion` (ver
   `globals.css`).
 
@@ -299,8 +299,8 @@ notebook chica, tablet, celu grande, celu chico.
 Ensamblada en [`app/page.tsx`](app/page.tsx). Secciones en orden:
 
 1. **Nav** — fija, logo, links numerados a las secciones, CTA "Hablemos", menú mobile a pantalla completa (el nav queda visible encima para poder cerrarlo). Links de escritorio de 1.05 rem; por debajo de 1280 px se usa el menú plegable para conservar el espacio con la tipografía ampliada.
-2. **Hero** — ocupa una pantalla: título, propuesta y CTAs a la izquierda;
-   previews reales animados de escritorio y móvil a la derecha en escritorio.
+2. **Hero** — título, propuesta y CTAs con previews reales animados de escritorio
+   y móvil; en teléfonos se presenta una muestra compacta junto al contenido.
 3. **Servicios** — lista numerada con el encabezado fijo al costado.
 4. **Cómo trabajamos** — recorrido de cuatro pasos desde el primer contacto hasta la publicación.
 5. **Precios** — 2 planes; los precios salen de `config.ts`.
@@ -429,8 +429,9 @@ elige el estilo. Lo usan los 4 templates (3 diseños cada uno).
   (`id`, `name`, `theme` y `font` con los que arranca) y `resolveDesign()`.
 - El diseño activo viaja en la URL: `/templates/<slug>?diseno=<id>` (sin
   parámetro, el primero). La página elige el componente y monta
-  `<ThemeProvider key={design.id} designs={...} design={...}>`; el `key`
-  reinicia tema y fuente al cambiar de diseño.
+  `<ThemeProvider designs={...} design={...}>`. Al cambiar de diseño el
+  proveedor reinicia sus colores y fuente, pero conserva abierto el panel de
+  personalización para seguir probando opciones.
 - Cada diseño es un componente de cliente en un solo archivo
   (`components/templates/<slug>/Diseno<Nombre>.tsx`); la lógica propia del
   template (formulario, links de WhatsApp, íconos del rubro) va en su
@@ -1030,6 +1031,14 @@ enlaces no constituyen una integración operativa mientras no se configure el n�
   número aparece en Contacto y un botón flotante abajo a la derecha
   (`WhatsAppFloat`) abre `wa.me` con un mensaje precargado en la landing y la
   biblioteca de templates.
+- **2026-12-19** — El hero muestra dos capturas reales en una composición compacta
+  en móvil y tablet. Se ajustan los márgenes y la escala de los encabezados en
+  pantallas angostas para evitar recortes.
+- **2026-12-19** — El menú móvil incorpora una entrada escalonada y separadores.
+  En la sección de proceso una pantalla junto al texto cambia de estado al
+  recorrer los cuatro pasos. Con movimiento reducido se eliminan las transiciones.
+- **2026-12-19** — El panel de personalización permanece abierto al cambiar de
+  diseño en las demos; los colores y la tipografía vuelven a los del diseño elegido.
 - **2026-12-20** — El formulario de Contacto de la landing deja de abrir el
   cliente de mail: envía la consulta con Resend a `info@mostrateonline.com`, con
   validación en el servidor, campo trampa y tiempo mínimo de llenado contra spam.

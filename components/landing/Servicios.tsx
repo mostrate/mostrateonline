@@ -5,7 +5,7 @@ import { serviceIcons } from "./Icons";
 export default function Servicios() {
   return (
     <section id="servicios">
-      <div className="mx-auto grid max-w-shell gap-[clamp(36px,5vw,72px)] px-[clamp(20px,4vw,60px)] py-[clamp(64px,8vw,112px)] lg:grid-cols-[5fr_7fr]">
+      <div className="mx-auto grid max-w-shell max-sm:max-w-full gap-[clamp(36px,5vw,72px)] px-[clamp(20px,4vw,60px)] py-[clamp(64px,8vw,112px)] lg:grid-cols-[5fr_7fr]">
         {/* Encabezado fijo mientras se recorre la lista */}
         <SectionHeader
           label={servicios.label}
@@ -23,8 +23,8 @@ export default function Servicios() {
                 className="group relative grid grid-cols-[max-content_minmax(0,1fr)] items-start gap-x-[clamp(16px,2.5vw,32px)] border-b border-line py-[clamp(28px,3.5vw,44px)]"
               >
                 {/* Barrido de acento al pasar el mouse */}
-                <span className="pointer-events-none absolute inset-y-0 left-0 w-px origin-top scale-y-0 bg-accent transition-transform duration-500 group-hover:scale-y-100" />
-                <span className="w-[2em] whitespace-nowrap font-syne text-[clamp(2.5rem,4vw,4rem)] font-extrabold leading-none tracking-[-0.05em] text-transparent transition-colors duration-500 [-webkit-text-stroke:1px_rgba(240,238,233,0.3)] group-hover:text-accent group-hover:[-webkit-text-stroke:1px_transparent]">
+                <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-px origin-top scale-y-0 bg-accent transition-transform duration-500 group-hover:scale-y-100" />
+                <span className="w-[2em] whitespace-nowrap font-syne text-[clamp(2.5rem,4vw,4rem)] font-extrabold leading-none tracking-[-0.05em] text-transparent transition-colors duration-500 [-webkit-text-stroke:1px_rgba(240,238,233,0.3)] max-lg:text-accent/80 max-lg:[-webkit-text-stroke:1px_transparent] group-hover:text-accent group-hover:[-webkit-text-stroke:1px_transparent]">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>

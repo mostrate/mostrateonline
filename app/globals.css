@@ -39,6 +39,14 @@
     animation: preview-phone-float 8s ease-in-out infinite;
   }
 
+  .mobile-preview-desktop {
+    animation: mobile-preview-float 7s ease-in-out infinite;
+  }
+
+  .mobile-preview-second {
+    animation: mobile-preview-second-float 8s ease-in-out infinite;
+  }
+
   .hero-preview-paused .hero-preview-desktop,
   .hero-preview-paused .hero-preview-phone {
     animation-play-state: paused;
@@ -115,9 +123,21 @@
   50% { transform: translateY(-16px) rotate(1deg); }
 }
 
+@keyframes mobile-preview-float {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-5px) rotate(-2deg); }
+}
+
+@keyframes mobile-preview-second-float {
+  0%, 100% { transform: translateY(0) rotate(4deg); }
+  50% { transform: translateY(-7px) rotate(3deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-preview-desktop,
-  .hero-preview-phone {
+  .hero-preview-phone,
+  .mobile-preview-desktop,
+  .mobile-preview-second {
     animation: none;
   }
   .landing-button,

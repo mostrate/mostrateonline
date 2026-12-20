@@ -32,7 +32,6 @@ export default async function ProfesionalTemplatePage({
 
   return (
     <ThemeProvider
-      key={design.id}
       primaries={profesionalPrimaries}
       themes={profesionalThemes}
       fonts={profesionalFonts}

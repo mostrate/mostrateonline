@@ -31,7 +31,6 @@ export default async function GastronomiaTemplatePage({
   const Design = designComponents[design.id as keyof typeof designComponents];
   return (
     <ThemeProvider
-      key={design.id}
       primaries={gastronomiaPrimaries}
       themes={gastronomiaThemes}
       fonts={gastronomiaFonts}

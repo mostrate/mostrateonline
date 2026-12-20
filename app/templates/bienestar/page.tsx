@@ -31,7 +31,6 @@ export default async function BienestarTemplatePage({
   const Design = designComponents[design.id as keyof typeof designComponents];
   return (
     <ThemeProvider
-      key={design.id}
       primaries={bienestarPrimaries}
       themes={bienestarThemes}
       fonts={bienestarFonts}
