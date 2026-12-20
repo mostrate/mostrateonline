@@ -4,6 +4,7 @@ type Props = {
   target?: "_blank";
   type?: "button" | "submit";
   onClick?: () => void;
+  disabled?: boolean;
   variant?: "primary" | "outline";
   size?: "md" | "sm";
   full?: boolean;
@@ -12,7 +13,7 @@ type Props = {
 
 /** Acciones de la landing: color, profundidad suave y texto centrado. */
 export default function Button({
-  children, href, target, type = "button", onClick, variant = "primary",
+  children, href, target, type = "button", onClick, disabled, variant = "primary",
   size = "md", full = false, className = "",
 }: Props) {
   const classes = [
@@ -29,6 +30,6 @@ export default function Button({
   return href ? (
     <a href={href} target={target} rel={target === "_blank" ? "noopener noreferrer" : undefined} onClick={onClick} className={classes}>{children}</a>
   ) : (
-    <button type={type} onClick={onClick} className={classes}>{children}</button>
+    <button type={type} onClick={onClick} disabled={disabled} className={`${classes} disabled:cursor-wait disabled:opacity-70`}>{children}</button>
   );
 }

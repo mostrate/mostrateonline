@@ -17,7 +17,7 @@ export const pricing = {
 
 /* ─────────────────────────────  DATOS DE CONTACTO  ─────────────────── */
 export const contact = {
-  email: "info@mostrate.com.ar",
+  email: "info@mostrateonline.com",
   whatsapp: {
     // Número en formato internacional sin "+" ni espacios, ej: "5491122334455".
     // Dejar vacío si todavía no hay número (oculta el botón flotante).
@@ -28,6 +28,13 @@ export const contact = {
     message: "Hola Mostrate, quiero hacer una consulta.",
     // Texto accesible del botón flotante.
     floatLabel: "Escribinos por WhatsApp",
+  },
+  // Formulario de contacto (envío con Resend, ver app/actions/contact.ts).
+  form: {
+    // Adonde llegan las consultas.
+    to: "info@mostrateonline.com",
+    // Remitente: tiene que ser del dominio verificado en Resend.
+    from: "Formulario web <formularios@notificaciones.mostrateonline.com.ar>",
   },
 };
 
@@ -242,6 +249,17 @@ export const contacto = {
       placeholder: "Contanos brevemente qué necesitás...",
     },
     submit: "Enviar consulta",
+    sending: "Enviando...",
+    success: "¡Gracias! Recibimos tu consulta y te respondemos a la brevedad.",
+    // Campo trampa anti-spam: oculto para personas, los bots lo completan.
+    honeypot: "website",
+    errors: {
+      name: "Ingresá tu nombre.",
+      email: "Ingresá un email válido.",
+      message: "El mensaje es demasiado largo.",
+      spam: "No pudimos enviar la consulta. Esperá unos segundos y probá de nuevo.",
+      send: "No pudimos enviar la consulta. Probá de nuevo o escribinos por mail.",
+    },
   },
 };
 
