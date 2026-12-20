@@ -256,7 +256,7 @@ export const contacto = {
     errors: {
       name: "Ingresá tu nombre.",
       email: "Ingresá un email válido.",
-      message: "El mensaje es demasiado largo.",
+      message: "El mensaje puede tener hasta 2000 caracteres.",
       spam: "No pudimos enviar la consulta. Esperá unos segundos y probá de nuevo.",
       send: "No pudimos enviar la consulta. Probá de nuevo o escribinos por mail.",
     },

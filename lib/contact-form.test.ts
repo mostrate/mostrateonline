@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { contacto } from "@/lib/config";
-import { MIN_FILL_MS, buildEmail, isSpam, parseContact } from "./contact-form";
+import { LIMITS, MIN_FILL_MS, buildEmail, isSpam, parseContact } from "./contact-form";
 
 const NOW = 1_800_000_000_000;
 
@@ -33,8 +33,14 @@ describe("parseContact", () => {
     expect(result).toEqual({ ok: true, data: { name: "Ana", email: "ana@ejemplo.com", message: "" } });
   });
 
+  it("acepta un mensaje de exactamente 2000 caracteres", () => {
+    expect(LIMITS.message).toBe(2000);
+    const result = parseContact(formData({ name: "Ana", email: "ana@ejemplo.com", message: "x".repeat(2000) }));
+    expect(result.ok).toBe(true);
+  });
+
   it("marca nombre, email y mensaje inválidos", () => {
-    const result = parseContact(formData({ name: "A", email: "no-es-mail", message: "x".repeat(5001) }));
+    const result = parseContact(formData({ name: "A", email: "no-es-mail", message: "x".repeat(LIMITS.message + 1) }));
     expect(result).toEqual({
       ok: false,
       fieldErrors: {
