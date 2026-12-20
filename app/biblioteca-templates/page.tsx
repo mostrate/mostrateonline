@@ -3,6 +3,7 @@ import Ambient from "@/components/landing/Ambient";
 import Footer from "@/components/landing/Footer";
 import Nav from "@/components/landing/Nav";
 import Templates from "@/components/landing/Templates";
+import WhatsAppFloat from "@/components/landing/WhatsAppFloat";
 
 export const metadata: Metadata = {
   title: "Biblioteca de plantillas | Mostrate",
@@ -28,6 +29,7 @@ export default function BibliotecaTemplatesPage() {
         <Templates />
       </main>
       <Footer />
+      <WhatsAppFloat />
     </>
   );
 }

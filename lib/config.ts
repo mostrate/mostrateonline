@@ -19,12 +19,23 @@ export const pricing = {
 export const contact = {
   email: "info@mostrate.com.ar",
   whatsapp: {
-    label: "WhatsApp disponible",
     // Número en formato internacional sin "+" ni espacios, ej: "5491122334455".
-    // Dejar vacío si todavía no hay número.
-    number: "",
+    // Dejar vacío si todavía no hay número (oculta el botón flotante).
+    number: "541173133205",
+    // Cómo se muestra el número en la sección de contacto.
+    display: "+54 11 7313-3205",
+    // Mensaje precargado al abrir el chat.
+    message: "Hola Mostrate, quiero hacer una consulta.",
+    // Texto accesible del botón flotante.
+    floatLabel: "Escribinos por WhatsApp",
   },
 };
+
+/** Link de wa.me al número de `contact.whatsapp`, con el mensaje precargado. */
+export function whatsappUrl() {
+  const { number, message } = contact.whatsapp;
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+}
 
 /* ─────────────────────────────  SITIO / MARCA  ─────────────────────── */
 export const site = {
