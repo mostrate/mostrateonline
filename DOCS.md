@@ -335,7 +335,9 @@ landing. Aún hay textos auxiliares en componentes, como las etiquetas para abri
 o cerrar el menú y el asunto/cuerpo del correo de contacto. Bloques principales:
 
 - `pricing` → **precios** (`landing`, `landingPro`, `sistemaBase`, `sistemaPersonalizado`). *Editá esto para cambiar los precios.*
-- `contact` → email, WhatsApp, ubicación.
+- `contact` → email y WhatsApp (número, cómo se muestra, mensaje precargado y
+  texto del botón flotante). `whatsappUrl()` arma el enlace `wa.me`; con el
+  número vacío se ocultan el dato en Contacto y el botón flotante.
 - `site`, `nav`, `hero`, `servicios`, `templates`, `precios`, `contacto`, `footer`.
 
 ---
@@ -829,9 +831,10 @@ La landing se prerenderiza como contenido estático; las cuatro rutas
 `/templates/*` se renderizan en el servidor por pedido porque leen `?diseno=`
 de la URL (`searchParams`, asíncrono desde Next 15). No hay CRM, backend
 de reservas/compras ni integraciones de IA: los paneles, catálogos y horarios
-son contenido de demostración. Los formularios abren `mailto:`. Los números de
-WhatsApp están vacíos en la landing, Comercio y Gastronomía; los enlaces no
-constituyen una integración operativa mientras no se configure el número.
+son contenido de demostración. Los formularios abren `mailto:`. La landing
+tiene configurado el WhatsApp de Mostrate (enlace `wa.me`, sin API). Los
+números de WhatsApp de los templates Comercio y Gastronomía están vacíos; esos
+enlaces no constituyen una integración operativa mientras no se configure el número.
 
 ---
 
@@ -964,6 +967,10 @@ constituyen una integración operativa mientras no se configure el número.
   y se incorpora una imagen de Mostrate para compartir el sitio.
 - **2026-12-19** — Se unifican las URLs de portada del sitemap y el canonical,
   se completan las etiquetas para compartir y se centraliza el uso de la skill SEO.
+- **2026-12-19** — Se configura el WhatsApp de Mostrate (+54 11 7313-3205): el
+  número aparece en Contacto y un botón flotante abajo a la derecha
+  (`WhatsAppFloat`) abre `wa.me` con un mensaje precargado en la landing y la
+  biblioteca de templates.
 
 ---
 

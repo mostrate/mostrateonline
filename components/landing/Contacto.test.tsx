@@ -11,3 +11,10 @@ it("muestra el nuevo correo y los campos solicitados sin rubro ni ubicación", (
   expect(screen.queryByLabelText("Rubro")).toBeNull();
   expect(screen.queryByText("Ubicación")).toBeNull();
 });
+
+it("muestra el número de WhatsApp con enlace a wa.me", () => {
+  render(<Contacto />);
+  const link = screen.getByRole("link", { name: "+54 11 7313-3205" });
+  expect(link.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/541173133205\?text=/);
+  expect(link.getAttribute("target")).toBe("_blank");
+});

@@ -8,6 +8,7 @@ import Precios from "@/components/landing/Precios";
 import FAQ from "@/components/landing/FAQ";
 import Contacto from "@/components/landing/Contacto";
 import Footer from "@/components/landing/Footer";
+import WhatsAppFloat from "@/components/landing/WhatsAppFloat";
 import { site } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -39,6 +40,7 @@ export default function Home() {
         <Contacto />
       </main>
       <Footer />
+      <WhatsAppFloat />
     </>
   );
 }

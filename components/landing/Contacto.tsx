@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { contacto, contact } from "@/lib/config";
+import { contacto, contact, whatsappUrl } from "@/lib/config";
 import SectionHeader from "./SectionHeader";
 import Button from "./Button";
 
@@ -59,23 +59,21 @@ export default function Contacto() {
                   </a>
                 </dd>
               </div>
+              {contact.whatsapp.number && (
               <div>
                 <dt className={infoLabelClass}>{contacto.infoLabels.whatsapp}</dt>
                 <dd>
-                  {contact.whatsapp.number ? (
-                    <a
-                      href={`https://wa.me/${contact.whatsapp.number}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="transition-colors hover:text-accent"
-                    >
-                      {contact.whatsapp.label}
-                    </a>
-                  ) : (
-                    <span>{contact.whatsapp.label}</span>
-                  )}
+                  <a
+                    href={whatsappUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-syne text-[clamp(1.2rem,1.8vw,1.5rem)] font-bold tracking-[-0.02em] transition-colors hover:text-accent"
+                  >
+                    {contact.whatsapp.display}
+                  </a>
                 </dd>
               </div>
+              )}
             </dl>
           </div>
 
