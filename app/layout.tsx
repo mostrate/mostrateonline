@@ -180,9 +180,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Diseño y desarrollo de páginas web para negocios | Mostrate",
     description: site.description,
+    url: "/",
     locale: "es_AR",
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

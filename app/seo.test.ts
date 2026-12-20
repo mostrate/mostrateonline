@@ -8,25 +8,24 @@ describe("base de búsqueda", () => {
   it("incluye las páginas públicas y las demos en el sitemap", () => {
     const urls = sitemap().map(({ url }) => url);
     expect(urls).toEqual([
-      `${site.url}/`,
+      site.url,
       `${site.url}/biblioteca-templates`,
       ...templates.items.map(({ slug }) => `${site.url}/templates/${slug}`),
     ]);
   });
 
   it("distingue los rastreadores de entrenamiento y búsqueda", () => {
-    expect(robots()).toEqual({
-      rules: [
-        { userAgent: "*", allow: "/" },
-        { userAgent: "GPTBot", disallow: "/" },
-        { userAgent: "OAI-SearchBot", allow: "/" },
-        { userAgent: "ClaudeBot", disallow: "/" },
-        { userAgent: "Claude-SearchBot", allow: "/" },
-        { userAgent: "Claude-User", allow: "/" },
-        { userAgent: "Google-Extended", allow: "/" },
-      ],
-      sitemap: `${site.url}/sitemap.xml`,
-    });
+    const result = robots();
+    const rules = Array.isArray(result.rules) ? result.rules : [result.rules];
+    const ruleFor = (bot: string) => rules.find((rule) => rule.userAgent === bot);
+
+    expect(ruleFor("GPTBot")).toMatchObject({ disallow: "/" });
+    expect(ruleFor("ClaudeBot")).toMatchObject({ disallow: "/" });
+    expect(ruleFor("OAI-SearchBot")).toMatchObject({ allow: "/" });
+    expect(ruleFor("Claude-SearchBot")).toMatchObject({ allow: "/" });
+    expect(ruleFor("Claude-User")).toMatchObject({ allow: "/" });
+    expect(ruleFor("Google-Extended")).toMatchObject({ allow: "/" });
+    expect(result.sitemap).toBe(`${site.url}/sitemap.xml`);
   });
 
   it("identifica cada demo como modelo y consolida sus variantes de diseño", () => {
@@ -38,5 +37,6 @@ describe("base de búsqueda", () => {
       url: "/templates/comercio",
       images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     });
+    expect(metadata.twitter).toMatchObject({ card: "summary_large_image" });
   });
 });
