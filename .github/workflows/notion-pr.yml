@@ -1,0 +1,68 @@
+# Vincula cada PR con su tarea de Notion (base Tareas) a partir del ID MOS-n
+# del título del PR o del nombre de la rama (DOCS.md, sección 14):
+#   - PR abierto / editado → completa la propiedad "PR" y pasa la tarea a Code Review.
+#   - PR integrado         → pasa la tarea a Done.
+# Si el PR no tiene ID o no hay token, avisa en el log y no falla.
+name: Notion PR
+
+on:
+  pull_request:
+    types: [opened, reopened, edited, closed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notion-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  vincular:
+    runs-on: ubuntu-latest
+    # Un PR cerrado sin integrar no cambia la tarea.
+    if: github.event.action != 'closed' || github.event.pull_request.merged
+    env:
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      NOTION_DATABASE_ID: 2c25157970294d169b2dcf4e219ab347
+      PR_TITLE: ${{ github.event.pull_request.title }}
+      PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+      PR_URL: ${{ github.event.pull_request.html_url }}
+      PR_MERGED: ${{ github.event.pull_request.merged }}
+    steps:
+      - name: Actualizar la tarea en Notion
+        run: |
+          set -euo pipefail
+
+          if [ -z "$NOTION_TOKEN" ]; then
+            echo "::warning::Falta el secret NOTION_TOKEN; no se actualiza Notion."
+            exit 0
+          fi
+
+          ID=$(printf '%s\n%s\n' "$PR_TITLE" "$PR_BRANCH" | grep -oiE 'MOS-[0-9]+' | head -n1 | cut -d- -f2 || true)
+          if [ -z "$ID" ]; then
+            echo "::warning::El PR no tiene ID MOS-n en el título ni en la rama; no se vincula."
+            exit 0
+          fi
+
+          notion() {
+            curl -sS --fail-with-body -X "$1" "https://api.notion.com/v1/$2" \
+              -H "Authorization: Bearer $NOTION_TOKEN" \
+              -H "Notion-Version: 2022-06-28" \
+              -H "Content-Type: application/json" \
+              --data "$3"
+          }
+
+          FILTRO=$(jq -n --argjson n "$ID" '{filter: {property: "ID", unique_id: {equals: $n}}}')
+          PAGINA=$(notion POST "databases/$NOTION_DATABASE_ID/query" "$FILTRO" | jq -r '.results[0].id // empty')
+          if [ -z "$PAGINA" ]; then
+            echo "::warning::No hay ninguna tarea MOS-$ID en Notion."
+            exit 0
+          fi
+
+          if [ "$PR_MERGED" = "true" ]; then ESTADO="Done"; else ESTADO="Code Review"; fi
+
+          CAMBIOS=$(jq -n --arg url "$PR_URL" --arg estado "$ESTADO" \
+            '{properties: {PR: {url: $url}, Estado: {select: {name: $estado}}}}')
+          notion PATCH "pages/$PAGINA" "$CAMBIOS" > /dev/null
+
+          echo "MOS-$ID → $ESTADO ($PR_URL)"

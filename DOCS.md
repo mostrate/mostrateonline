@@ -1045,6 +1045,9 @@ enlaces no constituyen una integración operativa mientras no se configure el n�
 - **2026-12-20** — Las tareas de Notion tienen ID único `MOS-n`. Convención de
   ramas `feature/` · `fix/` · `bug/` + `MOS-n` y títulos de PR `MOS-n: …`
   (sección 14), con la skill compartida `nueva-rama`.
+- **2026-12-20** — Los PR se vinculan solos con su tarea de Notion: la Action
+  `notion-pr` completa la propiedad **PR** y mueve el estado a *Code Review* y
+  *Done* (sección 14).
 
 ---
 
@@ -1085,6 +1088,13 @@ consecuencias; distinguir el estado implementado de propuestas y pendientes.
   Procedimiento en la skill [`nueva-rama`](.claude/skills/nueva-rama/SKILL.md).
   Las ramas anteriores a la convención (`feat/`, `chore/`, `codex/`…) no se
   renombran.
+- **PR vinculados a Notion**: la Action `.github/workflows/notion-pr.yml` toma
+  el `MOS-n` del título del PR o de la rama. Al abrir o editar el PR completa la
+  propiedad **PR** de la tarea y la pasa a *Code Review*; al integrarlo, a
+  *Done*. Un PR cerrado sin integrar no cambia la tarea. Usa el secret
+  `NOTION_TOKEN` (integración interna de Notion con acceso solo a la base
+  Tareas); sin el secret o sin ID, avisa en el log y no falla. Los PR desde
+  forks no reciben el secret, así que no se vinculan.
 - No introducir complejidad, capas, dependencias o abstracciones sin una
   necesidad concreta. Evaluar capacidades reutilizables antes de una solución
   específica y priorizar configuración → composición → extensión → desarrollo

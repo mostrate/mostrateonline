@@ -41,6 +41,9 @@ La rama siempre sale de `origin/main` actualizado. Después se actualiza con
 
 - Título: `MOS-<n>: descripción` (ej.: `MOS-29: Sacar el campo ubicación del formulario`).
 - Incluir en la descripción el link a la tarea de Notion.
+- No hace falta tocar la tarea a mano: la Action `notion-pr` completa su
+  propiedad **PR** y la pasa a *Code Review* al abrir el PR, y a *Done* al
+  integrarlo. Por eso el `MOS-n` tiene que estar en el título o en la rama.
 - Los mensajes de commit siguen en imperativo y en español; el ID no es
   obligatorio en cada commit porque la rama y el PR ya lo llevan.
 
