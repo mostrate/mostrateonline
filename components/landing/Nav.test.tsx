@@ -12,3 +12,12 @@ it("mantiene el menú móvil fuera del foco cuando está cerrado", () => {
   fireEvent.click(screen.getByRole("button", { name: "Cerrar menú" }));
   expect(menu?.hasAttribute("inert")).toBe(true);
 });
+
+it("marca el body mientras el menú móvil está abierto", () => {
+  render(<Nav />);
+  expect(document.body.dataset.menu).toBeUndefined();
+  fireEvent.click(screen.getByRole("button", { name: "Abrir menú" }));
+  expect(document.body.dataset.menu).toBe("abierto");
+  fireEvent.click(screen.getByRole("button", { name: "Cerrar menú" }));
+  expect(document.body.dataset.menu).toBeUndefined();
+});

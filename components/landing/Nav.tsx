@@ -9,11 +9,15 @@ import Button from "./Button";
 export default function Nav() {
   const [open, setOpen] = useState(false);
 
-  // Bloquear scroll del body cuando el menú mobile está abierto
+  // Bloquear scroll del body cuando el menú mobile está abierto y marcarlo en
+  // `data-menu` para que los elementos flotantes (WhatsAppFloat) se oculten.
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) document.body.dataset.menu = "abierto";
+    else delete document.body.dataset.menu;
     return () => {
       document.body.style.overflow = "";
+      delete document.body.dataset.menu;
     };
   }, [open]);
 
