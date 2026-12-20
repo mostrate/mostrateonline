@@ -1,4 +1,5 @@
-import { contact, contacto, footer, nav, privacidad } from "@/lib/config";
+import { contact, contacto, footer, nav } from "@/lib/config";
+import PrivacyDialog from "./PrivacyDialog";
 
 const linkClass = "text-[0.9rem] text-muted transition-colors hover:text-content";
 
@@ -22,9 +23,7 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a href={privacidad.path} className={linkClass}>
-                {footer.privacyLabel}
-              </a>
+              <PrivacyDialog label={footer.privacyLabel} className={linkClass} />
             </li>
           </ul>
         </div>

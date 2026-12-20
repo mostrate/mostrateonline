@@ -1,11 +1,12 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
-import { contacto, contact, privacidad, whatsappUrl } from "@/lib/config";
+import { contacto, contact, whatsappUrl } from "@/lib/config";
 import { sendContact } from "@/app/actions/contact";
 import { LIMITS, type ContactField, type ContactState } from "@/lib/contact-form";
 import SectionHeader from "./SectionHeader";
 import Button from "./Button";
+import PrivacyDialog from "./PrivacyDialog";
 
 const emptyForm = { name: "", email: "", message: "" };
 const initialState: ContactState = { status: "idle" };
@@ -166,16 +167,7 @@ export default function Contacto() {
             </Button>
             <p className="text-[0.85rem] leading-[1.6] text-muted">
               {contacto.form.privacyNotice.before}{" "}
-              {/* Pestaña nueva para no perder lo que ya se escribió. */}
-              <a
-                href={privacidad.path}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-content underline underline-offset-4 transition-colors hover:text-accent"
-              >
-                {contacto.form.privacyNotice.link}
-              </a>
-              .
+              <PrivacyDialog label={contacto.form.privacyNotice.link} className="text-content underline underline-offset-4" />.
             </p>
             <p
               role="status"

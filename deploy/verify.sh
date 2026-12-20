@@ -11,7 +11,7 @@ base="${1%/}"
 destino="$2"
 # Debe coincidir con site.url en lib/config.ts.
 canonical_origin="https://mostrateonline.com.ar"
-routes=(/ /biblioteca-templates /templates/profesional /templates/comercio /templates/gastronomia /templates/bienestar /privacidad)
+routes=(/ /biblioteca-templates /templates/profesional /templates/comercio /templates/gastronomia /templates/bienestar)
 fail=0
 
 auth=()

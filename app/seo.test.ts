@@ -10,9 +10,7 @@ describe("base de búsqueda", () => {
     expect(urls).toEqual([
       site.url,
       `${site.url}/biblioteca-templates`,
-      ...templates.items.map(({ slug }) => `${site.url}/templates/${slug}`),
-      `${site.url}/privacidad`,
-    ]);
+      ...templates.items.map(({ slug }) => `${site.url}/templates/${slug}`),    ]);
   });
 
   it("distingue los rastreadores de entrenamiento y búsqueda", () => {
