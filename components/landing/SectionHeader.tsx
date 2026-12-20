@@ -12,7 +12,7 @@ export const labelClass =
   "inline-flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-accent";
 
 export const titleClass =
-  "text-balance font-syne text-[clamp(2rem,3.6vw,3.6rem)] font-extrabold leading-[1] tracking-[-0.04em]";
+  "max-w-full text-balance font-syne text-[clamp(1.65rem,7.2vw,2rem)] font-extrabold leading-[1.08] tracking-[-0.04em] sm:text-[clamp(2rem,3.6vw,3.6rem)] sm:leading-[1]";
 
 /** Rótulo + título grande + bajada. Cada sección decide cómo lo compone. */
 export default function SectionHeader({ label, title, subtitle, subtitleClassName = "max-w-[440px]", className = "", as: Heading = "h2" }: Props) {

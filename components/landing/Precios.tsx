@@ -5,7 +5,7 @@ import { CheckIcon } from "./Icons";
 export default function Precios() {
   return (
     <section id="precios" className="border-t border-line">
-      <div className="mx-auto max-w-shell px-[clamp(20px,4vw,60px)] pt-[clamp(64px,8vw,112px)] pb-[clamp(28px,3.5vw,44px)]">
+      <div className="mx-auto max-w-shell max-sm:max-w-full px-[clamp(20px,4vw,60px)] pt-[clamp(64px,8vw,112px)] pb-[clamp(28px,3.5vw,44px)]">
         <SectionHeader label={precios.label} title={precios.title} subtitle={precios.subtitle} />
 
         <div className="mt-[clamp(36px,5vw,64px)] grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-4">

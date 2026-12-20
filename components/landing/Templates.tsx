@@ -11,7 +11,7 @@ import Tilt from "./Tilt";
 export default function Templates() {
   return (
     <section id="templates">
-      <div className="mx-auto max-w-shell px-[clamp(20px,4vw,60px)] pb-[clamp(64px,8vw,112px)] pt-6">
+      <div className="mx-auto max-w-shell max-sm:max-w-full px-[clamp(20px,4vw,60px)] pb-[clamp(64px,8vw,112px)] pt-6">
         <div className="mb-[clamp(32px,4vw,48px)]">
           <SectionHeader as="h1" label={templates.label} title={templates.title} subtitle={templates.subtitle} />
         </div>

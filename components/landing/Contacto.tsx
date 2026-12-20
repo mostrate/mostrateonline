@@ -40,7 +40,7 @@ export default function Contacto() {
 
   return (
     <section id="contacto" className="overflow-hidden border-t border-line">
-      <div className="mx-auto max-w-shell px-[clamp(20px,4vw,60px)] pt-[clamp(64px,8vw,112px)] pb-[clamp(28px,3.5vw,44px)]">
+      <div className="mx-auto max-w-shell max-sm:max-w-full px-[clamp(20px,4vw,60px)] pt-[clamp(64px,8vw,112px)] pb-[clamp(28px,3.5vw,44px)]">
         <SectionHeader label={contacto.label} title={contacto.title} />
 
         <div className="mt-[clamp(36px,5vw,64px)] grid gap-[clamp(40px,5vw,72px)] border-t border-line pt-[clamp(32px,4vw,48px)] md:grid-cols-[5fr_7fr]">

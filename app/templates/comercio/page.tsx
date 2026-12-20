@@ -31,7 +31,6 @@ export default async function ComercioTemplatePage({
   const Design = designComponents[design.id as keyof typeof designComponents];
   return (
     <ThemeProvider
-      key={design.id}
       primaries={comercioPrimaries}
       themes={comercioThemes}
       fonts={comercioFonts}
