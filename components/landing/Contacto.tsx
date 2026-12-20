@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useState } from "react";
 import { contacto, contact, whatsappUrl } from "@/lib/config";
 import { sendContact } from "@/app/actions/contact";
-import { LIMITS, type ContactField, type ContactState } from "@/lib/contact-form";
+import { LIMITS, MIN_MESSAGE, type ContactField, type ContactState } from "@/lib/contact-form";
 import SectionHeader from "./SectionHeader";
 import Button from "./Button";
 import PrivacyDialog from "./PrivacyDialog";
@@ -148,6 +148,8 @@ export default function Contacto() {
             <textarea
               id="message"
               name="message"
+              required
+              minLength={MIN_MESSAGE}
               maxLength={LIMITS.message}
               placeholder={contacto.form.message.placeholder}
               value={form.message}

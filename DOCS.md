@@ -362,9 +362,11 @@ del mail viven en [`lib/contact-form.ts`](lib/contact-form.ts).
 - **Anti-spam:** campo trampa oculto (`website`) que tiene que llegar vacío y
   un mínimo de 2,5 s entre que se muestra el formulario y se envía. Sin JS el
   formulario no lleva la marca de tiempo y se rechaza.
-- **Validación en el servidor:** nombre (2–120), email válido, mensaje opcional
-  hasta 2000 caracteres (`LIMITS`, que también usa el `maxLength` del formulario). Los errores se muestran por campo; éxito y error, en un
-  mensaje anunciado a lectores de pantalla.
+- **Validación:** los tres campos son obligatorios. Nombre (2–120), email válido
+  y mensaje de 10 a 2000 caracteres (`MIN_MESSAGE` y `LIMITS`, que el formulario
+  también usa en `required`, `minLength` y `maxLength`). El servidor vuelve a
+  validar todo. Los errores se muestran por campo; éxito y error, en un mensaje
+  anunciado a lectores de pantalla.
 - **Env var:** `RESEND_API_KEY` (ver [`.env.example`](.env.example)). Sin la key,
   `npm run dev` simula el envío y lo muestra en la consola; un build de
   producción responde error y lo registra en el log.
@@ -1036,6 +1038,9 @@ enlaces no constituyen una integración operativa mientras no se configure el n�
   la landing, con Mostrate como responsable. Se abre desde la leyenda de
   aceptación debajo del botón del formulario (sin casilla) y desde el footer.
   Pendiente de revisión legal.
+- **2026-12-20** — El mensaje del formulario pasa a ser obligatorio (mínimo 10
+  caracteres), en el navegador y en el servidor: ya no se pueden enviar
+  consultas vacías.
 
 ---
 

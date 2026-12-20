@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { contacto } from "@/lib/config";
-import { LIMITS, MIN_FILL_MS, buildEmail, isSpam, parseContact } from "./contact-form";
+import { LIMITS, MIN_FILL_MS, MIN_MESSAGE, buildEmail, isSpam, parseContact } from "./contact-form";
 
 const NOW = 1_800_000_000_000;
 
@@ -28,9 +28,17 @@ describe("isSpam", () => {
 });
 
 describe("parseContact", () => {
-  it("acepta datos válidos y recorta espacios; el mensaje es opcional", () => {
-    const result = parseContact(formData({ name: "  Ana  ", email: "ana@ejemplo.com", message: "" }));
-    expect(result).toEqual({ ok: true, data: { name: "Ana", email: "ana@ejemplo.com", message: "" } });
+  it("acepta datos válidos y recorta espacios", () => {
+    const result = parseContact(formData({ name: "  Ana  ", email: "ana@ejemplo.com", message: "  Quiero una web  " }));
+    expect(result).toEqual({ ok: true, data: { name: "Ana", email: "ana@ejemplo.com", message: "Quiero una web" } });
+  });
+
+  it("exige el mensaje: vacío, solo espacios o muy corto no pasa", () => {
+    for (const message of ["", "      ", "x".repeat(MIN_MESSAGE - 1)]) {
+      const result = parseContact(formData({ name: "Ana", email: "ana@ejemplo.com", message }));
+      expect(result).toEqual({ ok: false, fieldErrors: { message: contacto.form.errors.messageShort } });
+    }
+    expect(parseContact(formData({ name: "Ana", email: "ana@ejemplo.com", message: "x".repeat(MIN_MESSAGE) })).ok).toBe(true);
   });
 
   it("acepta un mensaje de exactamente 2000 caracteres", () => {
