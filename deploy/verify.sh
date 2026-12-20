@@ -9,6 +9,8 @@ set -euo pipefail
 
 base="${1%/}"
 destino="$2"
+# Debe coincidir con site.url en lib/config.ts.
+canonical_origin="https://mostrateonline.com.ar"
 routes=(/ /biblioteca-templates /templates/profesional /templates/comercio /templates/gastronomia /templates/bienestar)
 fail=0
 
@@ -40,13 +42,13 @@ expect 200 "/sitemap.xml" "${auth[@]}" "$base/sitemap.xml"
 
 robots=$(curl -fsS "${auth[@]}" "$base/robots.txt" || true)
 sitemap=$(curl -fsS "${auth[@]}" "$base/sitemap.xml" || true)
-if printf '%s' "$robots" | grep -Fq 'Sitemap: https://mostrateonline.com.ar/sitemap.xml'; then
+if grep -Fq "Sitemap: $canonical_origin/sitemap.xml" <<< "$robots"; then
   echo "ok   robots anuncia el sitemap de producción"
 else
   echo "FAIL robots no anuncia el sitemap de producción"; fail=1
 fi
 for r in "${routes[@]}"; do
-  if printf '%s' "$sitemap" | grep -Fq "<loc>https://mostrateonline.com.ar$r</loc>"; then
+  if grep -Fq "<loc>${canonical_origin}${r%/}</loc>" <<< "$sitemap"; then
     echo "ok   sitemap contiene $r"
   else
     echo "FAIL sitemap no contiene $r"; fail=1
@@ -54,7 +56,7 @@ for r in "${routes[@]}"; do
 done
 for r in "${routes[@]}"; do
   page=$(curl -fsS "${auth[@]}" "$base$r" || true)
-  canonical="https://mostrateonline.com.ar${r%/}"
+  canonical="${canonical_origin}${r%/}"
   if grep -Fq "rel=\"canonical\" href=\"$canonical\"" <<< "$page"; then
     echo "ok   canonical $r"
   else

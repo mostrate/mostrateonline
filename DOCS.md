@@ -621,6 +621,9 @@ generadores ejecutables. Deben respetar las convenciones de este documento.
 | `diseno-ui` | Diseñar y revisar sitios de clientes y templates según su identidad, accesibilidad y verificación visual. |
 | `seo-ai-seo` | Revisar y ajustar señales de búsqueda al cambiar contenido público o rutas de Mostrate. |
 
+Al cambiar contenido público, rutas, metadatos o acceso de rastreadores de
+Mostrate, leer y aplicar [la skill `seo-ai-seo`](.claude/skills/seo-ai-seo/SKILL.md).
+
 La evaluación de los recursos externos y los motivos de adopción están en
 [`docs/evaluacion-recursos-ui.md`](docs/evaluacion-recursos-ui.md). El alcance
 y el procedimiento compartido se definen en
@@ -959,6 +962,8 @@ constituyen una integración operativa mientras no se configure el número.
   rastreadores de entrenamiento; se mantiene habilitado Google-Extended para Gemini.
 - **2026-11-21** — Se ajustan los metadatos a la oferta y los textos actualizados
   y se incorpora una imagen de Mostrate para compartir el sitio.
+- **2026-12-19** — Se unifican las URLs de portada del sitemap y el canonical,
+  se completan las etiquetas para compartir y se centraliza el uso de la skill SEO.
 
 ---
 

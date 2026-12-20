@@ -17,5 +17,6 @@ export function demoMetadata(audience: string, slug: string): Metadata {
       type: "website",
       images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Mostrate: páginas web para negocios" }],
     },
+    twitter: { card: "summary_large_image" },
   };
 }
