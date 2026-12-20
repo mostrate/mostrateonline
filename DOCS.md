@@ -678,6 +678,7 @@ generadores ejecutables. Deben respetar las convenciones de este documento.
 | `nuevo-cliente` | Generar la instancia de un cliente a partir de un template existente. |
 | `diseno-ui` | Diseñar y revisar sitios de clientes y templates según su identidad, accesibilidad y verificación visual. |
 | `seo-ai-seo` | Revisar y ajustar señales de búsqueda al cambiar contenido público o rutas de Mostrate. |
+| `nueva-rama` | Crear la rama de una tarea con la convención `feature/` · `fix/` · `bug/` + `MOS-n` y nombrar el PR (sección 14). |
 
 Al cambiar contenido público, rutas, metadatos o acceso de rastreadores de
 Mostrate, leer y aplicar [la skill `seo-ai-seo`](.claude/skills/seo-ai-seo/SKILL.md).
@@ -1041,6 +1042,9 @@ enlaces no constituyen una integración operativa mientras no se configure el n�
 - **2026-12-20** — El mensaje del formulario pasa a ser obligatorio (mínimo 10
   caracteres), en el navegador y en el servidor: ya no se pueden enviar
   consultas vacías.
+- **2026-12-20** — Las tareas de Notion tienen ID único `MOS-n`. Convención de
+  ramas `feature/` · `fix/` · `bug/` + `MOS-n` y títulos de PR `MOS-n: …`
+  (sección 14), con la skill compartida `nueva-rama`.
 
 ---
 
@@ -1073,6 +1077,14 @@ consecuencias; distinguir el estado implementado de propuestas y pendientes.
   `git push --force-with-lease`. Los PR se integran con **Rebase and merge**
   (GitHub configurado para no permitir merge commits ni squash). Trabajar
   siempre en una rama propia, nunca directo sobre `main`.
+- **Ramas y PR con ID de tarea**: cada tarea de la base Tareas de Notion tiene
+  un ID único `MOS-n`. Las ramas se llaman `<tipo>/MOS-<n>-<descripcion-corta>`,
+  con tres tipos: `feature/` para el trabajo de un ticket, `fix/` para corregir
+  un ticket cuya rama ya se integró (rama nueva, mismo `MOS-n`) y `bug/` para
+  errores encontrados en `main`. El título del PR es `MOS-<n>: descripción`.
+  Procedimiento en la skill [`nueva-rama`](.claude/skills/nueva-rama/SKILL.md).
+  Las ramas anteriores a la convención (`feat/`, `chore/`, `codex/`…) no se
+  renombran.
 - No introducir complejidad, capas, dependencias o abstracciones sin una
   necesidad concreta. Evaluar capacidades reutilizables antes de una solución
   específica y priorizar configuración → composición → extensión → desarrollo

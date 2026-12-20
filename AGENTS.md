@@ -17,6 +17,9 @@ breve al proyecto.
 - Actualizar ramas con `git rebase origin/main` (nunca mergear `main` en la
   rama) y publicar con `git push --force-with-lease`; los PR se integran con
   "Rebase and merge". Ver DOCS.md, sección 14.
+- Al crear una rama o nombrar un PR, aplicar
+  [`.claude/skills/nueva-rama/SKILL.md`](.claude/skills/nueva-rama/SKILL.md)
+  (`feature/` · `fix/` · `bug/` + `MOS-n`).
 - Al escribir o revisar tests, seguir el procedimiento de
   [`.claude/agents/testing-coverage.md`](.claude/agents/testing-coverage.md)
   (el frontmatter es específico de Claude Code; el cuerpo aplica igual).
