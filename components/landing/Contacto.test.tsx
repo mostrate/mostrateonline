@@ -24,6 +24,7 @@ it("envía los campos con nombre al servidor e incluye el anti-spam", () => {
   expect(screen.getByLabelText("Nombre").getAttribute("name")).toBe("name");
   expect(screen.getByLabelText("Email").getAttribute("name")).toBe("email");
   expect(screen.getByLabelText("Mensaje").getAttribute("name")).toBe("message");
+  expect(screen.getByLabelText("Mensaje").getAttribute("maxlength")).toBe("2000");
   expect(container.querySelector('input[name="startedAt"]')).not.toBeNull();
   const honeypot = container.querySelector('input[name="website"]');
   expect(honeypot?.getAttribute("tabindex")).toBe("-1");

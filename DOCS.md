@@ -362,7 +362,7 @@ del mail viven en [`lib/contact-form.ts`](lib/contact-form.ts).
   un mínimo de 2,5 s entre que se muestra el formulario y se envía. Sin JS el
   formulario no lleva la marca de tiempo y se rechaza.
 - **Validación en el servidor:** nombre (2–120), email válido, mensaje opcional
-  hasta 5000 caracteres. Los errores se muestran por campo; éxito y error, en un
+  hasta 2000 caracteres (`LIMITS`, que también usa el `maxLength` del formulario). Los errores se muestran por campo; éxito y error, en un
   mensaje anunciado a lectores de pantalla.
 - **Env var:** `RESEND_API_KEY` (ver [`.env.example`](.env.example)). Sin la key,
   `npm run dev` simula el envío y lo muestra en la consola; un build de

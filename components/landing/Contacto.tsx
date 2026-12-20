@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useState } from "react";
 import { contacto, contact, whatsappUrl } from "@/lib/config";
 import { sendContact } from "@/app/actions/contact";
-import type { ContactField, ContactState } from "@/lib/contact-form";
+import { LIMITS, type ContactField, type ContactState } from "@/lib/contact-form";
 import SectionHeader from "./SectionHeader";
 import Button from "./Button";
 
@@ -103,7 +103,7 @@ export default function Contacto() {
               name="name"
               type="text"
               required
-              maxLength={120}
+              maxLength={LIMITS.name}
               autoComplete="name"
               placeholder={contacto.form.name.placeholder}
               value={form.name}
@@ -126,7 +126,7 @@ export default function Contacto() {
               name="email"
               type="email"
               required
-              maxLength={200}
+              maxLength={LIMITS.email}
               autoComplete="email"
               placeholder={contacto.form.email.placeholder}
               value={form.email}
@@ -147,7 +147,7 @@ export default function Contacto() {
             <textarea
               id="message"
               name="message"
-              maxLength={5000}
+              maxLength={LIMITS.message}
               placeholder={contacto.form.message.placeholder}
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}

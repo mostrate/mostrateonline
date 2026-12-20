@@ -17,7 +17,8 @@ export type ContactData = { name: string; email: string; message: string };
 /** Tiempo mínimo entre que se muestra el formulario y se envía. */
 export const MIN_FILL_MS = 2500;
 
-const LIMITS = { name: 120, email: 200, message: 5000 };
+/** Largo máximo de cada campo; el formulario usa los mismos valores en `maxLength`. */
+export const LIMITS = { name: 120, email: 200, message: 2000 };
 const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
 
 const text = (formData: FormData, key: string) => {
