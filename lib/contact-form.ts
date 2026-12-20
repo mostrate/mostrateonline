@@ -19,6 +19,8 @@ export const MIN_FILL_MS = 2500;
 
 /** Largo máximo de cada campo; el formulario usa los mismos valores en `maxLength`. */
 export const LIMITS = { name: 120, email: 200, message: 2000 };
+/** Largo mínimo del mensaje: obligatorio y con algo de contenido. */
+export const MIN_MESSAGE = 10;
 const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
 
 const text = (formData: FormData, key: string) => {
@@ -53,7 +55,8 @@ export function parseContact(
 
   if (data.name.length < 2 || data.name.length > LIMITS.name) fieldErrors.name = errors.name;
   if (!EMAIL_RE.test(data.email) || data.email.length > LIMITS.email) fieldErrors.email = errors.email;
-  if (data.message.length > LIMITS.message) fieldErrors.message = errors.message;
+  if (data.message.length < MIN_MESSAGE) fieldErrors.message = errors.messageShort;
+  else if (data.message.length > LIMITS.message) fieldErrors.message = errors.message;
 
   return Object.keys(fieldErrors).length ? { ok: false, fieldErrors } : { ok: true, data };
 }
@@ -66,7 +69,7 @@ export function buildEmail(data: ContactData) {
   const lines = [
     ["Nombre", data.name],
     ["Email", data.email],
-    ["Mensaje", data.message || "—"],
+    ["Mensaje", data.message],
   ] as const;
 
   return {

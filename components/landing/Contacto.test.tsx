@@ -8,7 +8,11 @@ it("muestra el nuevo correo y los campos solicitados sin rubro ni ubicación", (
   expect(screen.getByRole("link", { name: "info@mostrateonline.com" }).getAttribute("href")).toBe("mailto:info@mostrateonline.com");
   expect(screen.getByLabelText("Nombre")).toBeDefined();
   expect(screen.getByLabelText("Email")).toBeDefined();
-  expect(screen.getByLabelText("Mensaje").hasAttribute("required")).toBe(false);
+  // Los tres campos son obligatorios.
+  expect(screen.getByLabelText("Nombre").hasAttribute("required")).toBe(true);
+  expect(screen.getByLabelText("Email").hasAttribute("required")).toBe(true);
+  expect(screen.getByLabelText("Mensaje").hasAttribute("required")).toBe(true);
+  expect(screen.getByLabelText("Mensaje").getAttribute("minlength")).toBe("10");
   expect(screen.queryByLabelText("Rubro")).toBeNull();
   expect(screen.queryByText("Ubicación")).toBeNull();
 });
