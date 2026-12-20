@@ -14,7 +14,7 @@ it("muestra el nuevo correo y los campos solicitados sin rubro ni ubicación", (
 
 it("muestra el número de WhatsApp con enlace a wa.me", () => {
   render(<Contacto />);
-  const link = screen.getByRole("link", { name: "+54 11 7313-3205" });
-  expect(link.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/541173133205\?text=/);
+  const link = screen.getByRole("link", { name: "+54 9 11 7313-3205" });
+  expect(link.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/5491173133205\?text=/);
   expect(link.getAttribute("target")).toBe("_blank");
 });

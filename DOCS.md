@@ -39,7 +39,10 @@ Este repo contiene **dos cosas distintas**:
 Node **24** (archivo [`.nvmrc`](.nvmrc), que también usa la Action *Deploy*).
 Next.js acepta Node 20, pero los tests no: jsdom 30 y undici 8 piden Node
 ^22.22 o ^24.15, y con Node 20 vitest falla al arrancar
-(`Cannot read properties of undefined (reading 'bind')`). Comandos:
+(`Cannot read properties of undefined (reading 'bind')`). En Windows, correr
+los tests desde una ruta con la unidad en mayúscula (`C:\...`): si la terminal
+abre el proyecto como `c:\...` (pasa en VS Code), todas las suites fallan con
+`Vitest failed to find the current suite` en `vitest.setup.ts`. Comandos:
 
 ```bash
 npm install     # instalar dependencias
@@ -967,7 +970,7 @@ enlaces no constituyen una integración operativa mientras no se configure el n�
   y se incorpora una imagen de Mostrate para compartir el sitio.
 - **2026-12-19** — Se unifican las URLs de portada del sitemap y el canonical,
   se completan las etiquetas para compartir y se centraliza el uso de la skill SEO.
-- **2026-12-19** — Se configura el WhatsApp de Mostrate (+54 11 7313-3205): el
+- **2026-12-19** — Se configura el WhatsApp de Mostrate (+54 9 11 7313-3205): el
   número aparece en Contacto y un botón flotante abajo a la derecha
   (`WhatsAppFloat`) abre `wa.me` con un mensaje precargado en la landing y la
   biblioteca de templates.

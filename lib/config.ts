@@ -21,9 +21,9 @@ export const contact = {
   whatsapp: {
     // Número en formato internacional sin "+" ni espacios, ej: "5491122334455".
     // Dejar vacío si todavía no hay número (oculta el botón flotante).
-    number: "541173133205",
+    number: "5491173133205",
     // Cómo se muestra el número en la sección de contacto.
-    display: "+54 11 7313-3205",
+    display: "+54 9 11 7313-3205",
     // Mensaje precargado al abrir el chat.
     message: "Hola Mostrate, quiero hacer una consulta.",
     // Texto accesible del botón flotante.
