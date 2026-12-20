@@ -62,7 +62,7 @@ build, para evitar que ambos procesos sobrescriban sus archivos generados.
 
 El dominio público se centraliza en `site.url` (`lib/config.ts`). Next genera
 `/robots.txt` y `/sitemap.xml` desde `app/robots.ts` y `app/sitemap.ts`.
-El sitemap incluye la portada, la biblioteca, el aviso de privacidad y las demos; estas se identifican
+El sitemap incluye la portada, la biblioteca y las demos; estas se identifican
 como modelos de Mostrate en sus metadatos. Las variantes `?diseno=` comparten
 la URL canónica de su demo. Mantener los entornos de prueba fuera del índice
 mediante protección o `noindex` del hosting y verificarlo antes de publicar.
@@ -344,7 +344,7 @@ o cerrar el menú. Bloques principales:
   número vacío se ocultan el dato en Contacto y el botón flotante.
   `contact.form` → destino y remitente del formulario.
 - `site`, `nav`, `hero`, `servicios`, `templates`, `precios`, `contacto`, `footer`.
-- `privacidad` → texto del aviso de privacidad (página `/privacidad`).
+- `privacidad` → texto del aviso de privacidad (modal `PrivacyDialog`).
 
 ### ✉️ Formulario de contacto
 
@@ -375,15 +375,19 @@ del mail viven en [`lib/contact-form.ts`](lib/contact-form.ts).
 ### 🔒 Aviso de privacidad
 
 El formulario recolecta datos personales (nombre, email, mensaje), así que la
-Ley N° 25.326 pide informar responsable, finalidad y derechos. La página
-[`/privacidad`](app/privacidad/page.tsx) toma el texto de `privacidad` en
-`lib/config.ts`, adaptado del texto base del kit (`catalog/sections/privacy`) e
-incluye las leyendas obligatorias de la AAIP.
+Ley N° 25.326 pide informar responsable, finalidad y derechos. El aviso se
+muestra en un modal ([`PrivacyDialog`](components/landing/PrivacyDialog.tsx)) con
+el texto de `privacidad` en `lib/config.ts`, adaptado del texto base del kit
+(`catalog/sections/privacy`), con las leyendas obligatorias de la AAIP. No hay
+página propia (se descartó `/privacidad` por preferir el modal).
 
 - **Responsable:** Mostrate. Contacto: `contact.email`.
 - **Aceptación:** una leyenda debajo del botón de envío ("Al enviar la consulta
-  aceptás el aviso de privacidad"), sin casilla. El link abre en otra pestaña
-  para no perder lo escrito. También está enlazado desde el footer.
+  aceptás el aviso de privacidad"), sin casilla. El link abre el modal, así no se
+  pierde lo escrito. También se abre desde "Aviso de privacidad" en el footer.
+- **Modal:** `<dialog>` nativo montado en `<body>` con un portal (dentro del `<p>`
+  de la leyenda sería HTML inválido y rompe la hidratación). Cierra con la X,
+  Escape o click afuera, y bloquea el scroll de fondo.
 - **Proveedores mencionados** (sin nombrarlos): hosting (Vercel), envío del
   formulario (Resend) y correo (Zoho / Cloudflare Email Routing). El sitio no usa
   cookies ni analytics. Si eso cambia, actualizar el texto y `lastUpdated`.
@@ -737,7 +741,7 @@ Si algo falla antes del paso 4, el dominio sigue sirviendo el deploy anterior.
 
 Qué verifica `verify.sh`:
 
-- Las 7 rutas (incluida `/privacidad`) responden 200, una inexistente da 404, una imagen de
+- Las 6 rutas responden 200, una inexistente da 404, una imagen de
   `/biblioteca-templates` llega como imagen, y la vista previa del hero tiene una
   captura real en su `<source srcset>`.
 - En staging, además: 401 sin contraseña, 401 con contraseña incorrecta, 401 en
@@ -1028,9 +1032,10 @@ enlaces no constituyen una integración operativa mientras no se configure el n�
   validación en el servidor, campo trampa y tiempo mínimo de llenado contra spam.
   `RESEND_API_KEY` cargada en los dos proyectos de Vercel. El mail visible en
   Contacto y el footer pasa a `info@mostrateonline.com`.
-- **2026-12-20** — Aviso de privacidad (Ley 25.326) en `/privacidad`, con Mostrate
-  como responsable: leyenda de aceptación debajo del botón del formulario (sin
-  casilla), link en el footer, sitemap y `verify.sh`. Pendiente de revisión legal.
+- **2026-12-20** — Aviso de privacidad (Ley 25.326) en un modal con el diseño de
+  la landing, con Mostrate como responsable. Se abre desde la leyenda de
+  aceptación debajo del botón del formulario (sin casilla) y desde el footer.
+  Pendiente de revisión legal.
 
 ---
 

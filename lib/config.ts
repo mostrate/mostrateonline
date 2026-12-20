@@ -279,8 +279,8 @@ export const footer = {
  * captcha), hay que nombrarlo acá y actualizar `lastUpdated`.
  */
 export const privacidad = {
-  path: "/privacidad",
   label: "Legal",
+  closeLabel: "Cerrar aviso de privacidad",
   title: "Aviso de privacidad",
   lastUpdated: "2026-12-20",
   lastUpdatedLabel: "Última actualización: 20 de diciembre de 2026",
