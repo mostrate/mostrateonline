@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useLayoutEffect, useRef } from "react";
 import { expect, it, vi } from "vitest";
 import ThemeProvider from "./ThemeProvider";
 import {
@@ -53,4 +54,24 @@ it("mantiene abierto el panel al cambiar opciones y diseño", async () => {
 
   await user.click(within(panel()).getByRole("button", { name: "Cerrar panel" }));
   expect(screen.queryByRole("button", { name: "Cerrar panel" })).toBeNull();
+});
+
+it("aplica los valores del nuevo diseño antes de los efectos de sus hijos", () => {
+  const observed: string[] = [];
+  function Probe({ index }: { index: number }) {
+    const element = useRef<HTMLDivElement>(null);
+    useLayoutEffect(() => {
+      observed.push(element.current!.parentElement!.style.getPropertyValue("--primary"));
+    }, [index]);
+    return <div ref={element} />;
+  }
+  const view = (index: number) => (
+    <ThemeProvider primaries={profesionalPrimaries} themes={profesionalThemes} fonts={profesionalFonts} design={profesionalDesigns[index]}>
+      <Probe index={index} />
+    </ThemeProvider>
+  );
+  const { rerender } = render(view(0));
+  rerender(view(1));
+  const expected = profesionalPrimaries.find((item) => item.id === profesionalDesigns[1].primary) ?? profesionalPrimaries[0];
+  expect(observed.at(-1)).toBe(expected.color);
 });

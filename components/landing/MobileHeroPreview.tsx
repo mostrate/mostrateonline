@@ -4,12 +4,12 @@ import { templates } from "@/lib/config";
 const MOBILE_QUERY = "(max-width: 1023px)";
 const TRANSPARENT_PIXEL = "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
 
-function Capture({ slug }: { slug: string }) {
+function Capture({ slug, secondary = false }: { slug: string; secondary?: boolean }) {
   const { props } = getImageProps({
     src: `/previews/${slug}.webp?v=20261028`,
     alt: "",
     fill: true,
-    sizes: "(max-width: 1023px) 70vw, 1px",
+    sizes: secondary ? "(max-width: 1023px) min(62vw, 273px), 1px" : "(max-width: 1023px) min(78vw, 343px), 1px",
     quality: 75,
   });
 
@@ -19,7 +19,7 @@ function Capture({ slug }: { slug: string }) {
       <img
         src={TRANSPARENT_PIXEL}
         alt=""
-        loading="eager"
+        loading={secondary ? "lazy" : "eager"}
         className="absolute inset-0 h-full w-full object-cover object-top"
       />
     </picture>
@@ -48,7 +48,7 @@ export default function MobileHeroPreview() {
           <span className="h-1 w-1 rounded-full bg-[#ff5f57]" /><span className="h-1 w-1 rounded-full bg-[#febc2e]" /><span className="h-1 w-1 rounded-full bg-[#28c840]" />
           <span className="ml-2 min-w-0 flex-1 truncate rounded-full bg-white/10 px-2 text-[8px] text-white/60">{templates.items[1].previewAddress}</span>
         </div>
-        <div className="relative aspect-[1440/900] overflow-hidden bg-white"><Capture slug={templates.items[1].slug} /></div>
+        <div className="relative aspect-[1440/900] overflow-hidden bg-white"><Capture slug={templates.items[1].slug} secondary /></div>
       </div>
     </div>
   );

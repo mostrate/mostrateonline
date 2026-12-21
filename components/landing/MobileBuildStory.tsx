@@ -16,12 +16,13 @@ export default function MobileBuildStory() {
   });
 
   useEffect(() => {
-    if (!window.matchMedia("(max-width: 767px)").matches) return;
+    const mobile = window.matchMedia("(max-width: 767px)");
     const items = steps.current?.querySelectorAll<HTMLElement>("[data-step]");
     if (!items?.length) return;
     let frame = 0;
     const update = () => {
       frame = 0;
+      if (!mobile.matches) return;
       const readingLine = preview.current?.getBoundingClientRect().top ?? 96;
       let current = 0;
       items.forEach((item, index) => {
@@ -41,17 +42,17 @@ export default function MobileBuildStory() {
   }, []);
 
   return (
-    <div className="mt-10 grid grid-cols-[minmax(86px,29%)_minmax(0,1fr)] items-start gap-5 border-t border-line md:hidden">
-      <ol ref={steps} className="col-start-2 row-start-1 min-w-0 list-none">
+    <div className="mt-10 grid grid-cols-[minmax(86px,29%)_minmax(0,1fr)] items-start gap-5 border-t border-line md:mt-[clamp(40px,5vw,64px)] md:block">
+      <ol ref={steps} className="col-start-2 row-start-1 min-w-0 list-none md:grid md:grid-cols-4">
         {comoTrabajamos.items.map((item, index) => (
-          <li key={item.number} data-step={index} className="min-h-[180px] border-b border-line py-7">
-            <span className="font-syne text-sm font-extrabold text-accent">{item.number} / 04</span>
-            <h3 className="mt-3 font-syne text-[clamp(1.25rem,5.3vw,1.8rem)] font-bold leading-tight tracking-[-0.03em]">{item.title}</h3>
-            <p className="mt-3 text-[0.92rem] leading-[1.65] text-muted">{item.desc}</p>
+          <li key={item.number} data-step={index} className={`min-h-[180px] border-b border-line py-7 md:min-h-0 md:border-b-0 md:px-6 md:py-0 ${index ? "md:border-l" : "md:pl-0"}`}>
+            <span className="font-syne text-sm font-extrabold text-accent">{item.number}<span className="md:hidden"> / 04</span></span>
+            <h3 className="mt-3 font-syne text-[clamp(1.25rem,5.3vw,1.8rem)] font-bold leading-tight tracking-[-0.03em] md:mt-5 md:text-[clamp(1.25rem,1.8vw,1.7rem)] md:tracking-[-0.02em]">{item.title}</h3>
+            <p className="mt-3 text-[0.92rem] leading-[1.65] text-muted md:max-w-[260px] md:text-[0.95rem] md:leading-[1.7]">{item.desc}</p>
           </li>
         ))}
       </ol>
-      <div ref={preview} aria-hidden="true" className="sticky top-24 col-start-1 row-start-1 mt-7 min-w-0">
+      <div ref={preview} aria-hidden="true" className="sticky top-24 col-start-1 row-start-1 mt-7 min-w-0 md:hidden">
         <div className="overflow-hidden rounded-lg border border-white/20 bg-[#202124] shadow-[0_18px_45px_-20px_rgba(0,0,0,0.9)]">
           <div className="flex h-6 items-center gap-1 px-2">
             <span className="h-1 w-1 rounded-full bg-[#ff5f57]" /><span className="h-1 w-1 rounded-full bg-[#febc2e]" /><span className="h-1 w-1 rounded-full bg-[#28c840]" />

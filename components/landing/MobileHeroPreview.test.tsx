@@ -9,4 +9,7 @@ it("incluye dos capturas de escritorio para móvil y tablet sin cargarlas en esc
   expect(html).toContain("comercio.webp");
   expect(html).not.toContain("profesional-mobile.webp");
   expect(html.match(/src="data:image\/gif/g)).toHaveLength(2);
+  expect(html).toContain("min(78vw, 343px)");
+  expect(html).toContain("min(62vw, 273px)");
+  expect(html.match(/loading="lazy"/g)).toHaveLength(1);
 });

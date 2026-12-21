@@ -1057,6 +1057,9 @@ enlaces no constituyen una integración operativa mientras no se configure el n�
 - **2026-12-20** — Los PR se vinculan solos con su tarea de Notion: la Action
   `notion-pr` completa la propiedad **PR** y mueve el estado a *Code Review* y
   *Done* (sección 14).
+- **2026-12-21** — El cambio de diseño actualiza colores y tipografía antes de
+  mostrarlo. La sección de proceso usa una sola lista adaptable y mantiene la
+  vista móvil sincronizada al cambiar el tamaño de la pantalla.
 
 ---
 
