@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, ReactNode } from "react";
+import { useState, useEffect, ReactNode } from "react";
 import type { TemplatePrimary, TemplateTheme } from "./theme";
 import { primaryVars, themeVars } from "./theme";
 import type { TemplateFont } from "./font";
@@ -54,15 +54,14 @@ export default function ThemeProvider({
     fonts.find((f) => f.id === design?.font) ?? fonts[0]
   );
   const [embedded, setEmbedded] = useState<boolean | null>(null);
-  const previousDesignId = useRef(design?.id);
+  const [previousDesignId, setPreviousDesignId] = useState(design?.id);
 
-  useEffect(() => {
-    if (previousDesignId.current === design?.id) return;
-    previousDesignId.current = design?.id;
+  if (previousDesignId !== design?.id) {
+    setPreviousDesignId(design?.id);
     setActivePrimary(primaries.find((p) => p.id === design?.primary) ?? primaries[0]);
     setActiveTheme(themes.find((t) => t.id === design?.theme) ?? themes[0]);
     setActiveFont(fonts.find((f) => f.id === design?.font) ?? fonts[0]);
-  }, [design, primaries, themes, fonts]);
+  }
 
   useEffect(() => {
     setEmbedded(window.self !== window.top);

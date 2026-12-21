@@ -6,7 +6,7 @@ import MobileHeroPreview from "./MobileHeroPreview";
 export default function Hero() {
   return (
     <section id="hero" className="relative min-h-[100svh] pt-16">
-      <div className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-shell px-[clamp(20px,4vw,60px)] pb-[max(40px,env(safe-area-inset-bottom))] pt-[clamp(24px,4vw,56px)] max-sm:max-w-full lg:py-[clamp(24px,4vw,56px)]">
+      <div className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-shell px-[clamp(20px,4vw,60px)] pb-10 pt-[clamp(24px,4vw,56px)] max-sm:max-w-full lg:py-[clamp(24px,4vw,56px)]">
         <div className="grid flex-1 items-center gap-[clamp(28px,3vw,48px)] lg:grid-cols-[minmax(0,.75fr)_minmax(0,1.25fr)]">
           <div className="min-w-0 max-w-[520px] lg:self-start">
             <p className="mb-4 flex items-center gap-2 text-[0.68rem] font-bold tracking-[0.16em] text-accent lg:mb-6">
