@@ -322,3 +322,5 @@ export const privacidad = {
     },
   ],
 };
+
+const variableSinUsar = 1;
