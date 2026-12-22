@@ -1113,7 +1113,8 @@ consecuencias; distinguir el estado implementado de propuestas y pendientes.
   forks no reciben el secret, así que no se vinculan.
 - **CI obligatorio en los PR**: la Action `.github/workflows/ci.yml` corre en
   cada PR hacia `main` (también los de Dependabot) con Node de `.nvmrc`:
-  `npm ci`, lint, `tsc --noEmit`, tests, build y `deploy/verify.sh` contra el
+  `npm ci`, lint sin avisos (`--max-warnings=0`), `tsc --noEmit`, tests, build
+  y `deploy/verify.sh` contra el
   build levantado con `next start`. Su job `CI` es un check obligatorio del
   ruleset *Protect main*, que además exige que la rama esté al día con `main`
   (se actualiza con rebase). `npm audit` queda fuera a propósito: un aviso
