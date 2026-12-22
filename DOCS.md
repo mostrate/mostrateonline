@@ -103,7 +103,8 @@ Verificación de tipos: `npx tsc --noEmit`. Lint: `npm run lint` (ESLint 9 con
 `eslint.config.mjs`: `next/core-web-vitals` + `next/typescript`; los
 parámetros con prefijo `_` se permiten sin usar). `next lint` queda deprecado
 en Next 16; al migrar, pasar al CLI de ESLint.
-No hay workflows de CI versionados actualmente.
+Cada PR hacia `main` corre estas verificaciones en la Action *CI*
+(`.github/workflows/ci.yml`, sección 14).
 
 **Fuentes alojadas en el repo (no usar `next/font/google`).** Google Fonts a
 veces responde con URLs dinámicas sin extensión
@@ -1060,6 +1061,9 @@ enlaces no constituyen una integración operativa mientras no se configure el n�
 - **2026-12-21** — El cambio de diseño actualiza colores y tipografía antes de
   mostrarlo. La sección de proceso usa una sola lista adaptable y mantiene la
   vista móvil sincronizada al cambiar el tamaño de la pantalla.
+- **2026-12-21** — CI en los PR: la Action `ci` corre lint, tipos, tests, build
+  y `deploy/verify.sh`, y es un check obligatorio para integrar a `main`
+  (sección 14).
 
 ---
 
@@ -1107,6 +1111,14 @@ consecuencias; distinguir el estado implementado de propuestas y pendientes.
   `NOTION_TOKEN` (integración interna de Notion con acceso solo a la base
   Tareas); sin el secret o sin ID, avisa en el log y no falla. Los PR desde
   forks no reciben el secret, así que no se vinculan.
+- **CI obligatorio en los PR**: la Action `.github/workflows/ci.yml` corre en
+  cada PR hacia `main` (también los de Dependabot) con Node de `.nvmrc`:
+  `npm ci`, lint, `tsc --noEmit`, tests, build y `deploy/verify.sh` contra el
+  build levantado con `next start`. Su job `CI` es un check obligatorio del
+  ruleset *Protect main*, que además exige que la rama esté al día con `main`
+  (se actualiza con rebase). `npm audit` queda fuera a propósito: un aviso
+  nuevo haría fallar PR que no tocaron dependencias; las vulnerabilidades las
+  cubre Dependabot.
 - No introducir complejidad, capas, dependencias o abstracciones sin una
   necesidad concreta. Evaluar capacidades reutilizables antes de una solución
   específica y priorizar configuración → composición → extensión → desarrollo

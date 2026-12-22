@@ -1,0 +1,50 @@
+# Valida cada PR hacia main: lint, tipos, tests, build y verificación del build
+# (rutas, robots, sitemap, canonical). El job "CI" es un check obligatorio del
+# ruleset "Protect main": si falla, el PR no se puede integrar. Ver DOCS.md, sección 14.
+# No usa secrets, así que corre igual en los PR de Dependabot.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Un push nuevo al mismo PR cancela la corrida anterior.
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: CI
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tipos
+        run: npx tsc --noEmit
+
+      - name: Tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Verificar el build
+        run: |
+          npx next start -p 3000 > "$RUNNER_TEMP/next.log" 2>&1 &
+          bash deploy/verify.sh http://localhost:3000 produccion || { cat "$RUNNER_TEMP/next.log"; exit 1; }
