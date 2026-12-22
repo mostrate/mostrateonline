@@ -32,8 +32,9 @@ jobs:
       - name: Instalar dependencias
         run: npm ci --no-audit --no-fund
 
+      # Los avisos (ej. variables sin usar) también frenan el PR.
       - name: Lint
-        run: npm run lint
+        run: npm run lint -- --max-warnings=0
 
       - name: Tipos
         run: npx tsc --noEmit
